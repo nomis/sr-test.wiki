@@ -23,6 +23,7 @@ sr_block_open() {
     }
   }
 }
+// +1.1s
 ```
 
 # scsi_cmd_ioctl()
