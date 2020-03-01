@@ -1,6 +1,14 @@
 With a per-device `sr_mutex`, when there are two PATA devices (master and slave) on the same controller, one of them is somehow inevitably blocked for over a second by the other. This can happen anywhere in the `open`/`ioctl`/`close` sequence.
 
-# sr_block_open
+# systemd-udevd
+This process likes to interfere by opening and closing the device. Make sure it's stopped before testing.
+```
+systemctl stop systemd-udevd-kernel.socket
+systemctl stop systemd-udevd-control.socket
+systemctl stop udev
+```
+
+# sr_block_open()
 ```
 sr_block_open() {
   check_disk_change() {
@@ -20,7 +28,7 @@ sr_block_open() {
 }
 ```
 
-# scsi_cmd_ioctl
+# scsi_cmd_ioctl()
 
 
-# sr_block_release
+# sr_block_release()
