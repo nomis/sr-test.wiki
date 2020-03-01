@@ -21,7 +21,7 @@ sr_block_open() {
     if a media change event is pending {
       // sr0 only, but this can be avoided with an open/close cycle before testing
       revalidate_disk() {
-        // sr0: +68ms
+        // sr0: +72ms
       }
     }
   }
