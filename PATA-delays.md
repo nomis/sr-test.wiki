@@ -10,20 +10,29 @@ systemctl stop udev
 
 # sr_block_open()
 ```
-sr_block_open() {
-  check_disk_change() {
-    disk_clear_events() {
-      // +1.1s
+__blkdev_get() {
+  sr_block_open() {
+    check_disk_change() {
+      disk_clear_events() {
+        // this can be avoided with an open/close cycle before testing
+        // **A**: +1.1s
+      }
+      if (a media change event is pending) {
+        revalidate_disk() {
+          // **B**: +72ms
+        }
+      }
     }
-    if a media change event is pending {
-      // this can be avoided with an open/close cycle before testing
+  }
+  bdev_disk_changed() {
+    if (bdev->bd_invalidated) {
       revalidate_disk() {
-        // +72ms
+        // if **A** doesn't happen, then **C** will
+        // **C**: +1.2s
       }
     }
   }
 }
-// +1.1s
 ```
 
 # scsi_cmd_ioctl()
