@@ -15,11 +15,11 @@ __blkdev_get() {
     check_disk_change() {
       disk_clear_events() {
         // this can be avoided with an open/close cycle before testing
-        // **A**: +1.1s
+        // A: +1.1s
       }
       if (a media change event is pending) {
         revalidate_disk() {
-          // **B**: +72ms
+          // B: +72ms
         }
       }
     }
@@ -27,8 +27,8 @@ __blkdev_get() {
   bdev_disk_changed() {
     if (bdev->bd_invalidated) {
       revalidate_disk() {
-        // if **A** doesn't happen, then **C** will
-        // **C**: +1.2s
+        // if A doesn't happen, then C will
+        // C: +1.2s
       }
     }
   }
