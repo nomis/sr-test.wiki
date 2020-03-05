@@ -18,7 +18,7 @@ __blkdev_get() {
           bdev->bd_invalidated = 1
         }
         revalidate_disk() {
-          // B: +72ms
+          // A: +72ms
         }
       }
     }
@@ -26,8 +26,7 @@ __blkdev_get() {
   bdev_disk_changed() {
     if (bdev->bd_invalidated) {
       revalidate_disk() {
-        // if A doesn't happen, then C will
-        // C: +1.2s
+        // B: +1.2s
       }
     }
   }
