@@ -13,10 +13,6 @@ systemctl stop udev
 __blkdev_get() {
   sr_block_open() {
     check_disk_change() {
-      disk_clear_events() {
-        // this can be avoided with an open/close cycle before testing
-        // A: +1.1s
-      }
       if (a media change event is pending) {
         revalidate_disk() {
           // B: +72ms
