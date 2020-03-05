@@ -1,6 +1,8 @@
 With a per-device `sr_mutex`, when there are two PATA devices (master and slave) on the same host, one of them is somehow inevitably blocked for over a second by the other. This can happen anywhere in the `open`/`ioctl`/`close` sequence.
 
-3 out of 4 of the PATA devices experience `cd->media_present == 1` without any media. This causes a `DISK_EVENT_MEDIA_CHANGE` event that requires extra calls to `revalidate_disk()` on every open and close. The call to `revalidate_disk()` takes longer if the other device on the same host is opening or closing the tray.
+3 out of 4 of the PATA devices return SCSI ASC 0x04 (LOGICAL UNIT NOT READY, CAUSE NOT REPORTABLE) on `close` immediately after closing the tray without any media, causing `sr_check_events` to decide that media is present. They then return 0x3A (MEDIUM NOT PRESENT) on the next `open`.
+
+This causes a `DISK_EVENT_MEDIA_CHANGE` event that requires extra calls to `revalidate_disk()` on every `open` and `close`. The call to `revalidate_disk()` takes longer if the other device on the same host is concurrently opening or closing the tray.
 
 If the pair of devices both have these `DISK_EVENT_MEDIA_CHANGE` events, they usually experience the same timing and the `open` is not delayed. Instead, the `ioctl` of one and the `close` from of the other will be delayed.
 
