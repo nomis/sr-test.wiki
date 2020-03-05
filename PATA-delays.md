@@ -13,6 +13,12 @@ systemctl stop udev
 __blkdev_get() {
   sr_block_open() {
     check_disk_change() {
+      disk_clear_events() {
+        sr_check_events() {
+          last_present (1) != cd->media_present (0), set cd->device->changed = 1
+          pending event DISK_EVENT_MEDIA_CHANGE
+        }
+      }
       if (DISK_EVENT_MEDIA_CHANGE is pending) {
         flush_disk() {
           bdev->bd_invalidated = 1
@@ -37,3 +43,11 @@ __blkdev_get() {
 
 
 # sr_block_release()
+```
+  sr_block_release() {
+    sr_check_events() {
+      last_present (1) != cd->media_present (0), set cd->device->changed = 1
+      pending event DISK_EVENT_MEDIA_CHANGE
+    }
+  }
+```
