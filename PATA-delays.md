@@ -1,6 +1,6 @@
-With a per-device `sr_mutex`, when there are two PATA devices (master and slave) on the same controller, one of them is somehow inevitably blocked for over a second by the other. This can happen anywhere in the `open`/`ioctl`/`close` sequence.
+With a per-device `sr_mutex`, when there are two PATA devices (master and slave) on the same host, one of them is somehow inevitably blocked for over a second by the other. This can happen anywhere in the `open`/`ioctl`/`close` sequence.
 
-3 out of 4 of the PATA devices experience `cd->media_present == 1` without any media. This causes a `DISK_EVENT_MEDIA_CHANGE` event that requires a call to `revalidate_disk()`.
+3 out of 4 of the PATA devices experience `cd->media_present == 1` without any media. This causes a `DISK_EVENT_MEDIA_CHANGE` event that requires a call to `revalidate_disk()` on every open and close. The call to `revalidate_disk()` takes longer if the other device on the same host is opening or closing the tray.
 
 # systemd-udevd
 This process likes to interfere by opening and closing the device. Make sure it's stopped before testing.
