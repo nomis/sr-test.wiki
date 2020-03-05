@@ -13,7 +13,10 @@ systemctl stop udev
 __blkdev_get() {
   sr_block_open() {
     check_disk_change() {
-      if (a media change event is pending) {
+      if (DISK_EVENT_MEDIA_CHANGE is pending) {
+        flush_disk() {
+          bdev->bd_invalidated = 1
+        }
         revalidate_disk() {
           // B: +72ms
         }
