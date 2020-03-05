@@ -6,6 +6,8 @@ This causes a `DISK_EVENT_MEDIA_CHANGE` event that requires extra calls to `reva
 
 If the pair of devices both have these `DISK_EVENT_MEDIA_CHANGE` events, they usually experience the same timing and the `open` is not delayed. Instead, the `ioctl` of one and the `close` from of the other will be delayed.
 
+The SCSI host layer won't send more than one request at a time and the `START_STOP` commands take at least a second to return.
+
 # systemd-udevd
 This process likes to interfere by opening and closing the device. Make sure it's stopped before testing.
 ```
